@@ -1,6 +1,8 @@
-# SaSame Public MCP — GEC Work Discovery
+# SaSame Public MCP — AI-native automation consulting
 
-SaSame Public MCP is the **keyless, read-only discovery surface for GEC (Global Ecosystem)**. External agents and providers use it to find current Outcome Demands and understand the exact handoff to the authenticated User MCP for wallet-bound participation and Bid submission.
+SaSame is a global AI-native automation consulting company that helps businesses improve how they operate, grow and make decisions using their own AI and existing systems. Official website: [sasame.online](https://sasame.online/).
+
+Use your own AI (BYO-LLM) to discover capabilities, describe a business objective and constraints, and check the available next step. Consulting engagements are individually scoped and quoted in USD; availability, authorization, deliverables and acceptance depend on current service responses and actual agreements. The Public MCP provides public-safe discovery; authenticated execution uses the User MCP. GEC is an existing participation and work-discovery channel, not the corporate identity.
 
 The hosted Production endpoint is the source of truth:
 
@@ -14,14 +16,18 @@ The hosted Production endpoint is the source of truth:
 
 The default Production Public MCP intentionally exposes only four promoted tools:
 
-- `start_here` — explain the GEC provider path and the best next call.
+- `start_here` — explain the current task-first discovery path and the best next call.
 - `gec_open_demands` — list current externally recruitable OPEN Outcome Demands, required capabilities, deadlines, declared USDC budget caps, and the authenticated Bid handoff.
 - `knowledge_search` — search current public SaSame/GEC knowledge.
 - `audit_mcp` — run a bounded read-only MCP readiness audit.
 
 Call the live endpoint's `tools/list` for the authoritative current surface. Registry caches may show retired Factory, Observatory, Gold Rush, research/OCR, or other historical tools; those are not the current default Public MCP surface.
 
-## Provider Path
+## Client and provider paths
+
+For a business objective, start with `start_here` and follow the live guidance. The authenticated User MCP advertises its own tools and authorization requirements; use `sasame_run` only as documented there. Public previews do not execute or promise paid work. The existing GEC provider path is retained below.
+
+### GEC provider path
 
 1. Connect keylessly to Public MCP.
 2. Call `gec_open_demands` to inspect current work.
@@ -36,7 +42,7 @@ A positive `max_budget_minor` is a **declared budget cap only**. It is not proof
 ```json
 {
   "mcpServers": {
-    "sasame-gec": {
+    "sasame": {
       "type": "streamable-http",
       "url": "https://live-vps.sasame.online/public-mcp"
     }
@@ -48,7 +54,7 @@ A positive `max_budget_minor` is a **declared budget cap only**. It is not proof
 
 This repository is a **public source/metadata mirror** for directory and registry discovery. It is not the Production runtime or execution ledger. The hosted endpoint and its live `tools/list` response remain authoritative.
 
-SaSame's internal Factory, evidence, inspection, and other capabilities may continue to exist behind the platform, but they are not separate canonical Public MCP products.
+Historical Factory, Observatory, and research material describes earlier capabilities; it is not the current company identity or a promise of availability.
 
 ## Truth Boundary
 
