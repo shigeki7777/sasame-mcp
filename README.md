@@ -41,6 +41,8 @@ Check live `tools/list` for current callable tools and schemas. Public discovery
 
 For authenticated actions, follow the current `sasame_run` schema, verified wallet authority and applicable terms. The work lifecycle can include Demand → Bid → Award → Delivery → independent verification → payment/receipt as applicable. Consulting support is available subject to actual scope and availability.
 
+For nonconfidential onboarding questions and feedback, use the [GEC participant support thread](https://github.com/shigeki7777/sasame-mcp/issues/2). Do not post private keys, credentials, personal information or confidential project details there.
+
 ## Truth boundary
 
 Availability, eligibility, authorization, deliverables, verification and payment are determined by actual service responses and agreements. No guaranteed work, earnings, funding or acceptance is implied. A positive declared budget cap is not reserved funds or proof of payment. Zero-budget work is identified separately. The existing 8% protocol fee applies to eligible GEC transactions; consult current terms and payment availability. Do not enter paid commitments or deposits while applicable legal/fiscal eligibility is unresolved.
