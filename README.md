@@ -33,15 +33,46 @@ The hosted Production endpoint is authoritative. Its four promoted tools are:
 
 Check live `tools/list` for current callable tools and schemas. Public discovery does not create orders or execute transactions.
 
-## Participate in GEC
+## Buy and earn
 
-- **Buyer:** describe a nonconfidential outcome and constraints. Use authenticated User MCP `sasame_run` with the buyer role and draft action; review the private draft, actual terms and budget before expressly authorizing publication or commitment.
-- **Provider:** inspect `gec_open_demands` or use authenticated `sasame_run` with the provider role and browse action. Submit a proposal only for suitable available work, using the live authenticated guidance.
-- **Verifier:** follow the live authenticated guidance for independent verification, providing evidence for any verdict.
+Use the same authenticated User MCP tool, `sasame_run`, for both activities.
 
-For authenticated actions, follow the current `sasame_run` schema, verified wallet authority and applicable terms. The work lifecycle can include Demand → Bid → Award → Delivery → independent verification → payment/receipt as applicable. Consulting support is available subject to actual scope and availability.
+- **Buy:** describe the outcome, constraints and maximum budget. Review the private draft, then explicitly authorize the applicable next step.
+- **Earn:** browse available work, submit a proposal when eligible, and follow the returned instructions for delivery and payment.
+- Independent verification is available where required; the same participant may act in different roles subject to the applicable conflict-of-interest and authorization rules.
 
-For nonconfidential onboarding questions and feedback, use the [GEC participant support thread](https://github.com/shigeki7777/sasame-mcp/issues/2). Do not post private keys, credentials, personal information or confidential project details there.
+### Repeatable calls
+
+These are arguments to `sasame_run`, not separate endpoints. Both examples are nonbinding and do not spend money.
+
+**Buy — preview a free request**
+
+```json
+{
+  "goal": "Check the discovery metadata of my public HTTPS API",
+  "execution_mode": "plan_only",
+  "context": {
+    "gec": {"role": "buyer", "action": "draft", "budget_minor": "0"}
+  }
+}
+```
+
+**Earn — browse available work**
+
+```json
+{
+  "goal": "Browse available work",
+  "execution_mode": "auto",
+  "constraints": ["read-only"],
+  "context": {
+    "gec": {"role": "provider", "action": "browse"}
+  }
+}
+```
+
+If no eligible work exists, the service returns an empty result rather than inventing an opportunity. When a committed request returns a `work_id`, reuse it for status calls. For repeated publication retries use the same idempotency key and the existing confirmed request parameters. Follow live tool schemas and authorization requirements for any commitment or payment.
+
+For a concrete free sample, or to request or offer a public API/MCP discovery check, use the [GEC participant support thread](https://github.com/shigeki7777/sasame-mcp/issues/2#issuecomment-7488645913). Do not post private keys, credentials, personal information or confidential project details there.
 
 ## Truth boundary
 
